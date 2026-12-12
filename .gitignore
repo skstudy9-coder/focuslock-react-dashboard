@@ -4,5 +4,4 @@ dist/
 .env
 .env.*
 !.env.example
-
-
+INTERVIEW_GUIDE_PRIVATE.md
