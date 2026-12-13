@@ -40,9 +40,10 @@ function App() {
     return () => window.clearInterval(timer)
   }, [sessionLive])
 
+  const searchText = query.trim().toLowerCase()
   const shownStudents = studentList.filter((student) => {
-    const matchesQuery = student.name.toLowerCase().includes(query.toLowerCase()) || student.device.toLowerCase().includes(query.toLowerCase())
-    const matchesFilter = filter === 'All students' || (filter === 'Locked devices' && student.lock === 'Locked') || (filter === 'Needs attention' && (student.focus < 80 || student.signal === 'Weak'))
+    const matchesQuery = student.name.toLowerCase().includes(searchText) || student.device.toLowerCase().includes(searchText)
+    const matchesFilter = filter === 'All students' || (filter === 'Locked devices' && student.lock === 'Locked') || (filter === 'Unlocked devices' && student.lock === 'Unlocked') || (filter === 'Needs attention' && (student.focus < 80 || student.signal === 'Weak'))
     return matchesQuery && matchesFilter
   })
 
@@ -191,7 +192,7 @@ function App() {
               </div>
               <div className="table-tools">
                 <label className="search"><Icon>⌕</Icon><input aria-label="Search students" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search students or devices" /></label>
-                <label className="filter"><span>⌄</span><select aria-label="Filter students" value={filter} onChange={(event) => setFilter(event.target.value)}><option>All students</option><option>Locked devices</option><option>Needs attention</option></select></label>
+                <label className="filter"><span>⌄</span><select aria-label="Filter students" value={filter} onChange={(event) => setFilter(event.target.value)}><option>All students</option><option>Locked devices</option><option>Unlocked devices</option><option>Needs attention</option></select></label>
               </div>
               <div className="student-table" role="table" aria-label="Connected student devices">
                 <div className="table-head" role="row"><span>Student</span><span>Device</span><span>Battery</span><span>Focus</span><span>Status</span><span>Action</span></div>
@@ -236,5 +237,3 @@ function App() {
 }
 
 export default App
-
-
