@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import focuslockLogo from './focuslockLogo'
 
 const students = [
   { id: 1, name: 'Aarav Sharma', initials: 'AS', device: 'Pixel 7', battery: 82, focus: 94, attendance: 'Present', lock: 'Locked', signal: 'Strong' },
@@ -99,8 +100,7 @@ function App() {
     <main className="app-shell">
       <aside className="sidebar" aria-label="Dashboard navigation">
         <div className="brand">
-          <div className="brand-mark"><span>⌁</span></div>
-          <span>Focus<span>Lock</span></span>
+          <img className="brand-logo" src={focuslockLogo} alt="FocusLock" />
         </div>
 
         <nav className="nav-list">
