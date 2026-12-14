@@ -203,7 +203,14 @@ function App() {
                     <span className="battery"><i style={{ width: `${student.battery}%` }} />{student.battery}%</span>
                     <span className="focus"><b><i style={{ width: `${student.focus}%` }} /></b>{student.focus}%</span>
                     <span className={`status ${student.lock === 'Locked' ? 'locked' : 'unlocked'}`}><i />{student.lock}</span>
-                    <button className="row-action" disabled={!sessionLive} onClick={() => toggleStudentLock(student.id)}>{student.lock === 'Locked' ? 'Unlock' : 'Lock'}</button>
+                    <button
+                      className="row-action"
+                      aria-label={`${student.lock === 'Locked' ? 'Unlock' : 'Lock'} ${student.name}'s device`}
+                      disabled={!sessionLive}
+                      onClick={() => toggleStudentLock(student.id)}
+                    >
+                      {student.lock === 'Locked' ? 'Unlock' : 'Lock'}
+                    </button>
                   </div>
                 ))}
                 {shownStudents.length === 0 && <p className="empty-state">No students match your search or filter.</p>}
