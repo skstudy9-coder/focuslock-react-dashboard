@@ -194,6 +194,7 @@ function App() {
                 <label className="search"><Icon>⌕</Icon><input aria-label="Search students" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search students or devices" /></label>
                 <label className="filter"><span>⌄</span><select aria-label="Filter students" value={filter} onChange={(event) => setFilter(event.target.value)}><option>All students</option><option>Locked devices</option><option>Unlocked devices</option><option>Needs attention</option></select></label>
               </div>
+              <p className="result-count" role="status">Showing {shownStudents.length} of {studentList.length} students</p>
               <div className="student-table" role="table" aria-label="Connected student devices">
                 <div className="table-head" role="row"><span>Student</span><span>Device</span><span>Battery</span><span>Focus</span><span>Status</span><span>Action</span></div>
                 {shownStudents.map((student) => (
