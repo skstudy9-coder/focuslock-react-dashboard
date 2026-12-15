@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react'
 import focuslockLogo from './focuslockLogo'
+import Icon from './components/Icon'
+import MetricCard from './components/MetricCard'
+import SessionBanner from './components/SessionBanner'
+import StudentRow from './components/StudentRow'
 
 const students = [
   { id: 1, name: 'Aarav Sharma', initials: 'AS', device: 'Pixel 7', battery: 82, focus: 94, attendance: 'Present', lock: 'Locked', signal: 'Strong' },
@@ -21,10 +25,6 @@ const navItems = [
 ]
 
 const weeklyActivity = [58, 69, 45, 80, 72, 89, 64]
-
-function Icon({ children, className = '' }) {
-  return <span aria-hidden="true" className={`icon ${className}`}>{children}</span>
-}
 
 function App() {
   const [sessionLive, setSessionLive] = useState(true)
@@ -153,35 +153,13 @@ function App() {
             </button>
           </section>
 
-          <section className="session-hero" id="session">
-            <div className="hero-glow one" /><div className="hero-glow two" />
-            <div className="session-main">
-              <div className="session-heading">
-                <div className="session-icon"><Icon>◉</Icon></div>
-                <div><p>{sessionLive ? 'Active session' : 'Session ended'}</p><h2>Computer Networks · B.Tech CSE 4B</h2></div>
-              </div>
-              <div className="session-meta">
-                <span><Icon>◷</Icon> {sessionLive ? 'Session running' : 'Start a new session'}</span>
-                <span><Icon>♙</Icon> {studentList.length} enrolled</span>
-                <span><Icon>⌖</Icon> Lab 203</span>
-              </div>
-            </div>
-            <div className="session-timer"><span>Session duration</span><strong>{timeDisplay}</strong><small><i /> {sessionLive ? 'Live now' : 'Ended'}</small></div>
-          </section>
+          <SessionBanner sessionLive={sessionLive} studentCount={studentList.length} timeDisplay={timeDisplay} />
 
           <section className="metrics-grid" aria-label="Session summary">
-            <article className="metric-card">
-              <div className="metric-icon indigo">♙</div><div><span>Students present</span><strong>{presentCount}<span className="slash">/{studentList.length}</span></strong><small className="neutral">{lateCount} marked late</small></div>
-            </article>
-            <article className="metric-card">
-              <div className="metric-icon mint">⌁</div><div><span>Devices connected</span><strong>{studentList.length}<span className="slash">/{studentList.length}</span></strong><small className="neutral">Sample devices</small></div>
-            </article>
-            <article className="metric-card">
-              <div className="metric-icon violet">▣</div><div><span>Focus score</span><strong>{averageFocus}<span className="percent">%</span></strong><small className="neutral">Class average</small></div>
-            </article>
-            <article className="metric-card">
-              <div className="metric-icon amber">◷</div><div><span>Devices locked</span><strong>{lockedCount}<span className="slash">/{studentList.length}</span></strong><small className="neutral">Updates with controls</small></div>
-            </article>
+            <MetricCard icon="♙" color="indigo" title="Students present" value={presentCount} suffix={`/${studentList.length}`} detail={`${lateCount} marked late`} />
+            <MetricCard icon="⌁" color="mint" title="Devices connected" value={studentList.length} suffix={`/${studentList.length}`} detail="Sample devices" />
+            <MetricCard icon="▣" color="violet" title="Focus score" value={averageFocus} suffix="%" suffixClass="percent" detail="Class average" />
+            <MetricCard icon="◷" color="amber" title="Devices locked" value={lockedCount} suffix={`/${studentList.length}`} detail="Updates with controls" />
           </section>
 
           <section className="content-grid">
@@ -198,21 +176,7 @@ function App() {
               <div className="student-table" role="table" aria-label="Connected student devices">
                 <div className="table-head" role="row"><span>Student</span><span>Device</span><span>Battery</span><span>Focus</span><span>Status</span><span>Action</span></div>
                 {shownStudents.map((student) => (
-                  <div className="table-row" role="row" key={student.id}>
-                    <div className="student-cell"><div className={`avatar avatar-${student.id % 3}`}>{student.initials}</div><span><strong>{student.name}</strong><small>{student.attendance} · {student.signal} signal</small></span></div>
-                    <span className="device-name">{student.device}</span>
-                    <span className="battery"><i style={{ width: `${student.battery}%` }} />{student.battery}%</span>
-                    <span className="focus"><b><i style={{ width: `${student.focus}%` }} /></b>{student.focus}%</span>
-                    <span className={`status ${student.lock === 'Locked' ? 'locked' : 'unlocked'}`}><i />{student.lock}</span>
-                    <button
-                      className="row-action"
-                      aria-label={`${student.lock === 'Locked' ? 'Unlock' : 'Lock'} ${student.name}'s device`}
-                      disabled={!sessionLive}
-                      onClick={() => toggleStudentLock(student.id)}
-                    >
-                      {student.lock === 'Locked' ? 'Unlock' : 'Lock'}
-                    </button>
-                  </div>
+                  <StudentRow key={student.id} student={student} sessionLive={sessionLive} onToggleLock={toggleStudentLock} />
                 ))}
                 {shownStudents.length === 0 && <p className="empty-state">No students match your search or filter.</p>}
               </div>

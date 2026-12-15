@@ -36,6 +36,12 @@ npm run build
 - Vite for development and production builds.
 - CSS for styling and responsive layouts.
 
+## Project structure
+
+- `src/App.jsx` keeps the classroom data, state, and event handlers together.
+- `src/components/` contains reusable React components for icons, summary cards, the session banner, and student rows. Components receive data and actions through props.
+- `src/styles.css` contains the responsive styling.
+
 ## Future improvements
 
 Connect the dashboard to the Android app and Firebase for live attendance and device status, add authentication, and implement real device commands with proper authorization.
